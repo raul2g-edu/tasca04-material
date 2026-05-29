@@ -1,0 +1,773 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../primeros_pasos/">
+      
+      
+        <link rel="next" href="../anatomia/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2. SGBD: funciones y tipos - Curso Markdown - Tasca04 - Web con Material</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#el-motor-bajo-el-capo-entendiendo-los-sgbd-y-sus-funciones" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Curso Markdown - Tasca04 - Web con Material" class="md-header__button md-logo" aria-label="Curso Markdown - Tasca04 - Web con Material" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Curso Markdown - Tasca04 - Web con Material
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. SGBD: funciones y tipos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Curso Markdown - Tasca04 - Web con Material" class="md-nav__button md-logo" aria-label="Curso Markdown - Tasca04 - Web con Material" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Curso Markdown - Tasca04 - Web con Material
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../primeros_pasos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. SGBD: funciones y tipos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. SGBD: funciones y tipos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#el-motor-bajo-el-capo-entendiendo-los-sgbd-y-sus-funciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El motor bajo el capó: Entendiendo los SGBD y sus funciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="El motor bajo el capó: Entendiendo los SGBD y sus funciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funciones-fundamentales-de-un-sgbd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funciones fundamentales de un SGBD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-sgbd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de SGBD
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tipos de SGBD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgbd-ofimaticos-o-de-escritorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGBD Ofimáticos (o de Escritorio)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sgbd-corporativos-cliente-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGBD Corporativos (Cliente-Servidor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-ecosistema-tecnologico-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El ecosistema tecnológico actual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autoevaluacion-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autoevaluación rápida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anatomia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Anatomía relacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fases_diseno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Fases de diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#el-motor-bajo-el-capo-entendiendo-los-sgbd-y-sus-funciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El motor bajo el capó: Entendiendo los SGBD y sus funciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="El motor bajo el capó: Entendiendo los SGBD y sus funciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funciones-fundamentales-de-un-sgbd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funciones fundamentales de un SGBD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-sgbd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de SGBD
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tipos de SGBD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgbd-ofimaticos-o-de-escritorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGBD Ofimáticos (o de Escritorio)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sgbd-corporativos-cliente-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGBD Corporativos (Cliente-Servidor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-ecosistema-tecnologico-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El ecosistema tecnológico actual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autoevaluacion-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autoevaluación rápida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download href="sgbd.pdf" title="PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10.5h1v3h-1v-3m-5 1h1v-1H7v1M20 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2M9.5 10.5A1.5 1.5 0 0 0 8 9H5.5v6H7v-2h1a1.5 1.5 0 0 0 1.5-1.5v-1m5 0A1.5 1.5 0 0 0 13 9h-2.5v6H13a1.5 1.5 0 0 0 1.5-1.5v-3m4-1.5h-3v6H17v-2h1.5v-1.5H17v-1h1.5V9z"></path></svg></a>
+                
+                  
+
+
+
+  <h1>2. SGBD: funciones y tipos</h1>
+
+<h2 id="el-motor-bajo-el-capo-entendiendo-los-sgbd-y-sus-funciones">El motor bajo el capó: Entendiendo los SGBD y sus funciones</h2>
+<p>En el punto anterior aprendimos que una Base de Datos es un almacén digital ordenado e inteligente de información, y que para gobernar ese almacén necesitamos un software especializado llamado <strong>Sistema Gestor de Bases de Datos (SGBD)</strong>. Pero, ¿qué hace realmente este software por dentro? ¿Por qué no nos basta con guardar los datos en una carpeta del sistema operativo y buscarlos manualmente?</p>
+<p>El propósito real de un SGBD es actuar como una <strong>capa intermediaria inteligente</strong> entre los datos almacenados físicamente en el disco duro y las personas o aplicaciones que necesitan consultarlos o modificarlos. Gracias a esta capa, ni el usuario ni la aplicación tienen que preocuparse nunca de <em>dónde</em> ni <em>cómo</em> se guardan los datos exactos en el hardware. El SGBD abstrae internamente toda esa complejidad física y nos ofrece una interfaz limpia y sencilla desde la que sólo tenemos que "preguntar" (realizar consultas) y obtener respuestas instantáneas.</p>
+<h3 id="funciones-fundamentales-de-un-sgbd">Funciones fundamentales de un SGBD</h3>
+<p>Para cumplir esa misión de intermediario inteligente, todo SGBD lleva incorporadas de fábrica un conjunto de funciones críticas. Son los "superpoderes" que lo separan radicalmente de guardar datos sueltos en una simple hoja de cálculo:</p>
+<ol>
+<li>
+<p><strong>Definición de datos (Crear la estructura).</strong>
+   Antes de guardar el primer dato, alguien tiene que "levantar el edificio": crear la base de datos en sí, diseñar cada tabla, decidir qué campos (columnas) tendrá cada una y de qué tipo será cada campo (texto, número, fecha...). El SGBD proporciona las herramientas necesarias para crear, modificar y eliminar esas estructuras en cualquier momento. En los SGBD corporativos, esto se hace mediante un lenguaje de programación especializado llamado <em>DDL</em> (Lenguaje de Definición de Datos). En los SGBD ofimáticos como LibreOffice Base, lo haremos cómodamente a través de asistentes visuales y formularios gráficos sin escribir una sola línea de código.</p>
+</li>
+<li>
+<p><strong>Manipulación de datos (El trabajo del día a día).</strong>
+   Una vez que la estructura está preparada, llega lo importante: trabajar con la información real. El SGBD permite realizar las cuatro operaciones esenciales sobre los registros:</p>
+</li>
+<li><em>Insertar</em> datos nuevos (dar de alta un paciente, registrar una venta).</li>
+<li><em>Consultar</em> datos existentes (buscar todos los clientes de Castellón).</li>
+<li><em>Modificar</em> datos (actualizar el teléfono de un proveedor).</li>
+<li><em>Eliminar</em> datos (dar de baja un artículo descatalogado).</li>
+</ol>
+<p>En los SGBD profesionales, estas operaciones se realizan con un lenguaje de consultas llamado <em>SQL</em> (Structured Query Language). Por ejemplo, para consultar los clientes de Castellón, escribiríamos algo como esto:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">Nombre</span><span class="p">,</span><span class="w"> </span><span class="n">Apellidos</span><span class="p">,</span><span class="w"> </span><span class="n">Telefono</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Clientes</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">Ciudad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Castellón&#39;</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>En LibreOffice Base, las haremos también mediante formularios visuales y consultas diseñadas con asistentes gráficos sin necesidad de escribir código a mano.</p>
+<ol>
+<li><strong>Integridad de los datos (El vigilante de las reglas).</strong>
+   De nada sirve tener una base de datos enorme si los datos que contiene son incorrectos o incoherentes. El SGBD aplica automáticamente un conjunto de <em>reglas de validación</em> que impiden que se introduzca información errónea o absurda. Por ejemplo:</li>
+<li>Impide que dos alumnos tengan la misma Clave Primaria (el mismo ID).</li>
+<li>Impide que en una matrícula se anote un código de alumno que no exista en la tabla de alumnos (protección de la Clave Foránea).</li>
+<li>Impide que alguien escriba letras en un campo definido como numérico (la edad de una persona no puede ser "veintitrés").</li>
+</ol>
+<p>Si cualquier usuario o aplicación intenta romper una de estas reglas, el SGBD rechaza la operación en el acto y muestra un error. Así, la calidad de los datos queda protegida permanentemente.</p>
+<ol>
+<li>
+<p><strong>Control de concurrencia (Gestión de accesos simultáneos).</strong>
+   En una oficina o empresa real, muchas personas necesitan consultar o modificar los mismos datos al mismo tiempo. ¿Qué ocurre si dos administrativas intentan cambiar el teléfono del mismo cliente exactamente en el mismo segundo? Sin control, los datos colisionarían y se corromperían. El SGBD incorpora mecanismos internos de <em>bloqueo y turnos</em> que gestionan estas situaciones de forma transparente: mientras una persona está modificando un registro, el sistema puede bloquear temporalmente ese dato concreto para que nadie más lo altere hasta que la primera operación termine. Así se garantiza que todos los departamentos trabajen en paralelo sin que los datos se pisen entre sí.</p>
+</li>
+<li>
+<p><strong>Gestión de transacciones (Todo o nada).</strong>
+   Imagina que un hospital está trasladando la historia clínica de un paciente de un departamento a otro dentro de la base de datos. Esta operación implica dos pasos: primero, borrar el registro del departamento antiguo y, segundo, insertarlo en el nuevo. ¿Qué ocurre si el sistema falla justo después del primer paso pero antes del segundo? El registro habría desaparecido del departamento original sin llegar nunca al destino: información perdida. Para evitar esta situación, el SGBD agrupa automáticamente las operaciones que van juntas lógicamente en un bloque llamado <em>transacción</em>. La regla es de hierro: o se ejecutan <strong>todas</strong> las operaciones del bloque con éxito, o si falla cualquiera de ellas, el sistema <em>deshace automáticamente</em> todo lo que ya había hecho, dejando la base de datos exactamente como estaba antes de empezar. Nunca a medias.</p>
+</li>
+<li>
+<p><strong>Seguridad y autorizaciones (Control de acceso).</strong>
+   No todos los usuarios de una empresa deben poder ver o tocar toda la información. Un empleado de recepción necesita consultar datos de contacto de los pacientes, pero no debería poder acceder a sus historiales clínicos confidenciales ni, mucho menos, modificar la facturación. El SGBD permite definir <em>perfiles de usuario</em> con permisos muy detallados: quién puede leer, quién puede escribir, quién puede borrar, y sobre qué tablas o campos exactos. Este control estricto y granular protege la información sensible frente a accesos no autorizados, ya sean accidentales o intencionados.</p>
+</li>
+<li>
+<p><strong>Copias de seguridad y recuperación (Supervivencia ante fallos).</strong>
+   Los discos duros fallan, la electricidad se corta, los usuarios cometen errores y borran datos sin querer. Un SGBD serio incorpora mecanismos automáticos o programables de <em>copia de seguridad (backup)</em> que permiten guardar una "fotografía" periódica del estado de toda la base de datos. Si ocurre un desastre, el sistema es capaz de <em>recuperar (restore)</em> la base de datos al último punto seguro conocido, minimizando la pérdida de información. Esta capacidad de resiliencia es absolutamente crítica para cualquier empresa que dependa de sus datos (es decir, todas).</p>
+</li>
+<li>
+<p><strong>Diccionario de datos (El catálogo interno que lo sustenta todo).</strong>
+   Dentro de toda base de datos existe un registro oculto que el propio SGBD mantiene actualizado de forma automática. Este registro se llama <em>Diccionario de Datos</em> (o <em>catálogo del sistema</em>) y contiene la descripción exacta de cómo está organizada toda la información almacenada: qué tablas existen, qué campos tiene cada una, de qué tipo es cada campo, qué restricciones se han definido y qué relaciones cruzan unas tablas con otras. Es, en esencia, el "mapa del tesoro" que el motor consulta internamente cada vez que un usuario lanza una petición, para saber exactamente dónde y cómo buscar lo que se le pide. Todas las funciones anteriores dependen de este catálogo para funcionar correctamente.</p>
+</li>
+</ol>
+<p><img alt="Ejemplo visual explicando qué son los Metadatos o Diccionario de Datos" src="../img/tema1-011.png" /></p>
+<h3 id="tipos-de-sgbd">Tipos de SGBD</h3>
+<p>No todos los SGBD son iguales. Dependiendo de dónde vayan a funcionar y de cuánta gente los vaya a usar al mismo tiempo, los dividimos en dos grandes familias:</p>
+<h4 id="sgbd-ofimaticos-o-de-escritorio">SGBD Ofimáticos (o de Escritorio)</h4>
+<p>Están diseñados para ser instalados en el ordenador personal de un usuario o en una pequeña oficina. Son ideales para proyectos pequeños, registros de un comercio local o bases de datos de uso individual o de aprendizaje.</p>
+<ul>
+<li><strong>Características:</strong> Son muy visuales, fáciles de aprender y todo (la base de datos y el motor de consultas) suele guardarse empaquetado en un único archivo de ordenador que te puedes llevar en un pen-drive.</li>
+<li><strong>Ejemplos clásicos:</strong> <a href="https://www.microsoft.com/es-es/microsoft-365/access">Microsoft Access</a> y <strong><a href="https://es.libreoffice.org/">LibreOffice Base</a></strong> (el SGBD con el que trabajaremos de forma práctica en este módulo).</li>
+</ul>
+<h4 id="sgbd-corporativos-cliente-servidor">SGBD Corporativos (Cliente-Servidor)</h4>
+<p>Son los auténticos motores pesados de la industria tecnológica. Están diseñados para instalarse en grandes ordenadores (servidores) y atender las peticiones (consultas) de miles de usuarios al mismo tiempo de forma segura, a través de internet o una red de área local.</p>
+<ul>
+<li><strong>Características:</strong> No suelen tener una interfaz visual gráfica amigable por defecto (se operan desde la consola u otras aplicaciones satélite), son extremadamente robustos, gestionan millones de registros al instante y cuentan con exhaustivos sistemas de seguridad corporativa y copias de respaldo automatizadas.</li>
+<li><strong>Ejemplos clásicos:</strong> MySQL, MariaDB, PostgreSQL, Oracle Database o Microsoft SQL Server.</li>
+</ul>
+<h3 id="el-ecosistema-tecnologico-actual">El ecosistema tecnológico actual</h3>
+<p>Antes de que el Modelo Relacional dominara las oficinas, existieron bases de datos organizadas según el modelo <em>Jerárquico</em> o de <em>Red</em>, que hoy en día son auténticas piezas de museo. Sin embargo, no creas que "todo es Relacional" en el mundo moderno. Hoy en día existen potentes motores de bases de datos <strong>No Relacionales (NoSQL)</strong>, como <em>MongoDB</em> o <em>Redis</em>, diseñados para infraestructuras de Big Data, Redes Sociales o procesamiento masivo en la Nube. Aunque en este módulo de ofimática aprenderemos exclusivamente el SGBD Relacional, como futuro informático debes saber que ambos universos conviven.</p>
+<hr />
+<h3 id="autoevaluacion-rapida">Autoevaluación rápida</h3>
+<details class="question">
+<summary>¿Qué mecanismo utiliza el SGBD para evitar borrar datos a medias si se corta la luz?</summary>
+<p>La Gestión de transacciones. Agrupa operaciones de modo que o se ejecutan todas al 100%, o se cancelan todas sin hacer cambios a medias.</p>
+</details>
+<details class="question">
+<summary>¿Dónde mira el SGBD para saber cuántas tablas hay creadas y de qué tipo es cada campo?</summary>
+<p>En el Diccionario de datos o Catálogo del sistema, que contiene la definición estructural de toda la base de datos.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

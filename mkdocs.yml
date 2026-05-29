@@ -1,0 +1,43 @@
+site_name: 'Curso Markdown - Tasca04 - Web con Material'
+docs_dir: 'md'
+site_dir: 'docs'
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Modo oscuro
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Modo claro
+
+plugins:
+  - search
+  - page-to-pdf
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight:
+      linenums: true
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+    - Inicio: index.md
+    - '1. Primeros pasos': primeros_pasos.md
+    - '2. SGBD: funciones y tipos': sgbd.md
+    - '3. Anatomía relacional': anatomia.md
+    - '4. Fases de diseño': fases_diseno.md
+
