@@ -1,0 +1,783 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../sgbd/">
+      
+      
+        <link rel="next" href="../fases_diseno/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>3. Anatomía relacional - Curso Markdown - Tasca04 - Web con Material</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#anatomia-de-una-base-de-datos-relacional" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Curso Markdown - Tasca04 - Web con Material" class="md-header__button md-logo" aria-label="Curso Markdown - Tasca04 - Web con Material" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Curso Markdown - Tasca04 - Web con Material
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Anatomía relacional
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Curso Markdown - Tasca04 - Web con Material" class="md-nav__button md-logo" aria-label="Curso Markdown - Tasca04 - Web con Material" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Curso Markdown - Tasca04 - Web con Material
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../primeros_pasos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sgbd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. SGBD: funciones y tipos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Anatomía relacional
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Anatomía relacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#anatomia-de-una-base-de-datos-relacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomía de una Base de Datos Relacional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anatomía de una Base de Datos Relacional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-se-llama-relacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Por qué se llama "Relacional"?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-tres-elementos-de-su-anatomia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los Tres Elementos de su Anatomía
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-piezas-clave-claves-primarias-y-foraneas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las Piezas Clave: Claves Primarias y Foráneas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otros-objetos-fundamentales-de-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otros objetos fundamentales de la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-visual-simplificado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo visual simplificado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autoevaluacion-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autoevaluación rápida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fases_diseno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Fases de diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#anatomia-de-una-base-de-datos-relacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomía de una Base de Datos Relacional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anatomía de una Base de Datos Relacional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-se-llama-relacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Por qué se llama "Relacional"?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-tres-elementos-de-su-anatomia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los Tres Elementos de su Anatomía
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-piezas-clave-claves-primarias-y-foraneas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las Piezas Clave: Claves Primarias y Foráneas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otros-objetos-fundamentales-de-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otros objetos fundamentales de la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-visual-simplificado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo visual simplificado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autoevaluacion-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autoevaluación rápida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download href="anatomia.pdf" title="PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10.5h1v3h-1v-3m-5 1h1v-1H7v1M20 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2M9.5 10.5A1.5 1.5 0 0 0 8 9H5.5v6H7v-2h1a1.5 1.5 0 0 0 1.5-1.5v-1m5 0A1.5 1.5 0 0 0 13 9h-2.5v6H13a1.5 1.5 0 0 0 1.5-1.5v-3m4-1.5h-3v6H17v-2h1.5v-1.5H17v-1h1.5V9z"></path></svg></a>
+                
+                  
+
+
+
+  <h1>3. Anatomía relacional</h1>
+
+<h2 id="anatomia-de-una-base-de-datos-relacional">Anatomía de una Base de Datos Relacional</h2>
+<p>Como vimos en el punto anterior, el SGBD es el software que gobierna internamente toda la información almacenada. Pero para poder hacerlo de forma eficiente y sin errores, necesita organizar los datos bajo una estructura muy concreta. De entre todos los modelos que han existido a lo largo de la historia (jerárquicos, en red, NoSQL...), el <strong>Modelo Relacional</strong> sigue siendo el estándar organizativo universal indiscutible para la gestión administrativa, comercial y contable tradicional. Es el modelo que aprenderemos en este módulo y sobre el que trabajan los SGBD ofimáticos como LibreOffice Base.</p>
+<h3 id="por-que-se-llama-relacional">¿Por qué se llama "Relacional"?</h3>
+<p>El término "relacional" proviene de su brillante forma de solucionar el problema de la redundancia que vimos en el punto anterior. En lugar de meter absolutamente todos los datos de una empresa en una única "sábana" o lista gigante (como haríamos en un documento o una hoja de cálculo simple), este modelo <strong>divide lógicamente la información en apartados separados</strong> y luego <strong>establece vínculos o "relaciones"</strong> entre ellos.</p>
+<p>Piénsalo así: si guardamos toda la información de un instituto de una vez, tendríamos que escribir el nombre de un profesor y su correo electrónico treinta veces repetidas si imparte clase a treinta alumnos distintos. El modelo relacional detecta que esto es ineficiente y nos permite aislar las cosas. Creamos un listado <em>único</em> de profesores, un listado <em>único</em> de alumnos, y simplemente los "relacionamos" asociando un código entre ellos en el momento de la matrícula. Si el correo del profesor cambia, solo lo modificamos una vez en su listado aislado.</p>
+<h3 id="los-tres-elementos-de-su-anatomia">Los Tres Elementos de su Anatomía</h3>
+<p>En una base de datos relacional, la información se organiza visualmente en forma de cuadrículas o rejillas. Su anatomía completa se construye apilando tres bloques básicos elementales:</p>
+<ol>
+<li>
+<p><strong>La Tabla (o Entidad)</strong>:
+   Es el contenedor principal y de mayor jerarquía dentro de un archivo de base de datos. Una tabla agrupa <strong>exclusivamente</strong> información sobre un único "tema" lógico del mundo real. Por ejemplo, en el sistema de un instituto, nunca mezclaríamos ordenadores y exámenes académicos en el mismo sitio; tendríamos una tabla específica y exclusiva para <em>Alumnos</em>, otra totalmente separada para <em>Asignaturas</em> y otra para <em>Equipos Informáticos</em>. Las bases de datos corporativas suelen tener cientos de tablas simultáneas.</p>
+</li>
+<li>
+<p><strong>El Registro (Fila o Tupla)</strong>:
+   Si miramos el interior de una tabla de forma horizontal, cada línea completa o fila es un <strong>Registro</strong>. Representa un objeto, producto, matrícula o persona única. Tomando como ejemplo la tabla <em>Alumnos</em>, un registro será toda la franja horizontal que contiene toda la información de "Ana Gómez", y el siguiente registro será la información de "Luis Pérez". Cada vez que damos de alta a un usuario en una página web, el motor añade un registro a la tabla correspondiente.</p>
+</li>
+<li>
+<p><strong>El Campo (Columna o Atributo)</strong>:
+   Si miramos la tabla de forma vertical, veremos los <strong>Campos</strong>. Son las categorías exactas de información que hemos decidido recoger (las cabeceras). Actúan como las preguntas cerradas de un formulario en papel: <em>¿Cuál es tu Nombre?</em>, <em>¿Cuál es tu DNI?</em>, <em>¿En qué ciudad vives?</em>. Todos los registros (filas) de una tabla comparten obligatoriamente las mismas columnas, aunque las dejen en blanco. El cruce exacto entre una fila (Ana) y una columna determinada (su Ciudad) es donde se inyecta o aloja un dato real.</p>
+</li>
+</ol>
+<p><img alt="Tabla mostrando qué es un Registro, un Campo y un Dato" src="../img/tema1-012.png" /></p>
+<h3 id="las-piezas-clave-claves-primarias-y-foraneas">Las Piezas Clave: Claves Primarias y Foráneas</h3>
+<p>A medida que una base de datos crece, almacenar miles o millones de filas exige que el motor sepa distinguir unas tuplas de otras sin margen de error. Si tuviéramos tres alumnas que se llaman "Ana Gómez", el ordenador sufriría un colapso lógico al ordenarles sus notas si solo buscara por el cuadro del nombre. Para evitar esta ambigüedad, el modelo introdujo unas llaves muy concretas:</p>
+<ul>
+<li>
+<p><strong>Clave Primaria (Primary Key - PK)</strong>:
+  Es un campo especial (una columna) que se designa y bloquea para identificar de forma <strong>absolutamente única e irrepetible</strong> a cada registro de la tabla. Sus reglas son de hierro: un motor SGBD jamás aceptará crear dos filas que tengan el mismo valor de PK, y prohibirá terminantemente que un usuario deje ese campo totalmente vacío (Regla de la no nulidad).
+  <em>Ejemplos clásicos en la vida real:</em> El DNI/NIE oficial de un estudiante, la matrícula inconfundible de un coche, el número de la Seguridad Social, o simplemente un número ID informático autoincremental que la máquina va asignando sistemáticamente (+1, +2, +3).</p>
+</li>
+<li>
+<p><strong>Clave Foránea (Foreign Key - FK) o Clave Externa</strong>:
+  Aquí es donde ocurre la magia técnica de la palabra "Relacional". Cuando necesitamos que dos tablas separadas se crucen, simplemente creamos un campo especial, llamado <strong>Clave Foránea</strong>, y guardamos ahí el código PK de la base original. Ese simple valor numérico sirve de puente para que el SGBD pueda recuperar de inmediato toda la biografía asociada sin repetir datos en el disco duro.</p>
+</li>
+</ul>
+<p><img alt="Tablas con Claves primarias, claves foráneas y relaciones" src="../img/tema1-010.png" /></p>
+<h3 id="otros-objetos-fundamentales-de-la-base-de-datos">Otros objetos fundamentales de la base de datos</h3>
+<p>Aunque las "Tablas" son la estructura principal del Modelo Relacional y el <strong>único</strong> lugar donde se guardan los datos físicamente, los sistemas gestores de escritorio incorporan herramientas adicionales:</p>
+<ol>
+<li><strong>Las Consultas</strong>: Sirven para hacer preguntas complejas al SGBD y filtrar información.</li>
+<li><strong>Los Formularios</strong>: Proporcionan "caretas visuales" con casillas y botones para agregar o editar datos de forma cómoda.</li>
+<li><strong>Los Informes</strong>: Maquillan, estructuran y paginan los datos para convertirlos en documentos imprimibles.</li>
+</ol>
+<hr />
+<h3 id="ejemplo-visual-simplificado">Ejemplo visual simplificado</h3>
+<p><em>Fíjate cómo el valor "A001" de la primera tabla sirve de puente mágico en la segunda tabla.</em></p>
+<p><strong>Tabla 1: ALUMNOS (La Entidad Aislada Principal)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>ID_Alumno (PK)</strong></th>
+<th style="text-align: left;">Nombre Completo</th>
+<th style="text-align: left;">DNI Oficial</th>
+<th style="text-align: left;">Población</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A001</strong></td>
+<td style="text-align: left;">Ana Gómez</td>
+<td style="text-align: left;">12345678A</td>
+<td style="text-align: left;">Valencia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A002</strong></td>
+<td style="text-align: left;">Luis Pérez</td>
+<td style="text-align: left;">87654321B</td>
+<td style="text-align: left;">Alicante</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabla 2: MATRICULAS (La Entidad Relacionada)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID_Matricula (PK)</th>
+<th style="text-align: left;">Fecha de alta</th>
+<th style="text-align: left;"><strong>Alumno (FK)</strong></th>
+<th style="text-align: left;">Asignatura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MAT-1050</td>
+<td style="text-align: left;">12/09/2026</td>
+<td style="text-align: left;"><strong>A001</strong></td>
+<td style="text-align: left;">Aplicaciones Ofimáticas</td>
+</tr>
+<tr>
+<td style="text-align: left;">MAT-1051</td>
+<td style="text-align: left;">12/09/2026</td>
+<td style="text-align: left;"><strong>A002</strong></td>
+<td style="text-align: left;">Sistemas Periféricos</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="autoevaluacion-rapida">Autoevaluación rápida</h3>
+<details class="question">
+<summary>¿Qué es lo que JAMÁS puede repetirse ni quedarse en blanco dentro de una tabla?</summary>
+<p>El valor de la Clave Primaria (Primary Key - PK), ya que es el identificador absolutamente único del registro.</p>
+</details>
+<details class="question">
+<summary>¿Cuál es la función de la Clave Foránea (FK)?</summary>
+<p>Servir como "puente" lógico para enlazar los datos de dos entidades distintas sin tener que repetir la misma información en las dos tablas.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
